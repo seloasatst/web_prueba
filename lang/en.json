@@ -18,7 +18,7 @@
         "lang_select_aria": "Select language",
         "home": "Home",
         "services": "Services",
-        "services_storage": "Storage",
+        "services_storage": "Third-Party Warehousing",
         "services_transport": "Transport",
         "services_distribution": "Distribution",
         "services_security": "Security",
@@ -46,7 +46,7 @@
         "rights_reserved": ", All rights reserved.",
         "careers": "Careers",
         "blog_news": "Blog, News & Announcements",
-        "description": "Comprehensive logistics, transportation, and pharmaceutical storage solutions under strict thermal control and regulatory compliance with <span class=\"text-white fw-semibold text-nowrap\">COFEPRIS &amp; GDP</span>."
+        "description": "Comprehensive logistics, transportation, and third-party pharmaceutical storage coordination under strict thermal control and regulatory compliance with <span class=\"text-white fw-semibold text-nowrap\">COFEPRIS &amp; GDP</span>."
     },
     "errors": {
         "code": "404",
@@ -123,7 +123,7 @@
         "copied": "Link copied!",
         "sidebar": {
             "contact_title": "Advisory & Support",
-            "contact_desc": "Do you need information regarding our protocols, storage capabilities, or secure routes?",
+            "contact_desc": "Do you need information regarding our protocols, third-party storage coordination, or secure routes?",
             "contact_cta": "Contact an Advisor",
             "recommended_title": "Other Publications"
         }

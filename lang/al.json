@@ -18,7 +18,7 @@
         "lang_select_aria": "Sprache auswählen",
         "home": "Startseite",
         "services": "Dienstleistungen",
-        "services_storage": "Lagerung",
+        "services_storage": "Lagerung durch Dritte",
         "services_transport": "Transport",
         "services_distribution": "Distribution",
         "services_security": "Sicherheit",
@@ -46,7 +46,7 @@
         "rights_reserved": ", Alle Rechte vorbehalten.",
         "careers": "Karriere",
         "blog_news": "Blog, Neuigkeiten & Mitteilungen",
-        "description": "Ganzheitliche Logistik-, Transport- und Pharmalagerlösungen unter strenger thermischer Kontrolle und Einhaltung von <span class=\"text-white fw-semibold text-nowrap\">COFEPRIS &amp; GDP</span>."
+        "description": "Ganzheitliche Logistik-, Transport- und Pharmalagerkoordination durch Dritte unter strenger thermischer Kontrolle und Einhaltung von <span class=\"text-white fw-semibold text-nowrap\">COFEPRIS &amp; GDP</span>."
     },
     "errors": {
         "code": "404",
@@ -123,7 +123,7 @@
         "copied": "Link kopiert!",
         "sidebar": {
             "contact_title": "Beratung & Betreuung",
-            "contact_desc": "Benötigen Sie Informationen zu unseren Protokollen, Lagerkapazitäten oder sicheren Routen?",
+            "contact_desc": "Benötigen Sie Informationen zu unseren Protokollen, zur Lagerkoordination durch Dritte oder zu sicheren Routen?",
             "contact_cta": "Berater kontaktieren",
             "recommended_title": "Weitere Veröffentlichungen"
         }

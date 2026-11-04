@@ -2,13 +2,13 @@ window.I18N_PAGE_TRANSLATIONS = {
   ...(window.I18N_PAGE_TRANSLATIONS || {}),
   es: {
     storage: {
-      meta: { title: "Servicios Logísticos Alsera | Almacenaje" },
+      meta: { title: "Servicios Logísticos Alsera | Almacenaje con Terceros" },
       hero: {
-        title: "<span class='text-primary'>Almacenaje farmacéutico</span> con trazabilidad y aliados estratégicos",
-        description: "Coordinamos soluciones a la medida para la industria farmacéutica a través de nuestra red de aliados estratégicos, ofreciendo cámaras refrigeradas, áreas frescas, monitoreo continuo y soporte especializado 24/7.",
+        title: "<span class='text-primary'>Almacenaje con Terceros</span> mediante Red de Aliados",
+        description: "En SELOASA no contamos con almacenaje propio; coordinamos soluciones a la medida para la industria farmacéutica a través de nuestra red de aliados estratégicos, ofreciendo cámaras refrigeradas, áreas frescas, monitoreo continuo y soporte especializado 24/7.",
         primary_cta: "Contáctanos",
         secondary_cta: "Conoce Más",
-        image_alt: "Almacenaje farmacéutico SELOASA"
+        image_alt: "Almacenaje con terceros SELOASA"
       },
       gallery: {
         image_1_alt: "Almacenaje farma 1",
@@ -16,9 +16,9 @@ window.I18N_PAGE_TRANSLATIONS = {
         image_3_alt: "Almacenaje farma 3"
       },
       detail: {
-        kicker: "Almacenaje Farma",
+        kicker: "Almacenaje con Terceros",
         title: "Coordinamos la mejor red para cuidar tu producto tan bien como si fuera nuestro",
-        description: "Soluciones de almacenaje <b>articuladas con aliados estratégicos</b> de primer nivel para la industria farmacéutica, respaldadas por cámaras refrigeradas, áreas frescas y soporte operativo 24/7.",
+        description: "Soluciones de almacenaje <b>articuladas exclusivamente con terceros y aliados estratégicos</b> de primer nivel para la industria farmacéutica. En SELOASA no disponemos de almacenes propios; gestionamos y conectamos tu operación con infraestructura calificada, cámaras refrigeradas, áreas frescas y soporte operativo 24/7.",
         point_1: {
           title: "Ubicaciones Estratégicas",
           description: "Red flexible de ubicaciones estratégicas operadas por nuestros aliados según tu demanda y nivel de servicio."
@@ -70,13 +70,13 @@ window.I18N_PAGE_TRANSLATIONS = {
   },
   en: {
     storage: {
-      meta: { title: "Servicios Logísticos Alsera | Storage" },
+      meta: { title: "Servicios Logísticos Alsera | Third-Party Warehousing" },
       hero: {
-        title: "<span class='text-primary'>Pharmaceutical storage</span> with traceability and strategic partners",
-        description: "We coordinate tailored storage solutions for the pharmaceutical industry through our network of strategic partners, offering refrigerated chambers, cool areas, continuous monitoring, and specialized 24/7 support.",
+        title: "<span class='text-primary'>Third-Party Warehousing</span> through Strategic Partners",
+        description: "At SELOASA we do not own warehouses; we coordinate tailored storage solutions for the pharmaceutical industry through our network of authorized strategic partners, offering refrigerated chambers, cool areas, continuous monitoring, and 24/7 support.",
         primary_cta: "Contact Us",
         secondary_cta: "Learn More",
-        image_alt: "SELOASA pharmaceutical storage"
+        image_alt: "SELOASA third-party pharmaceutical storage"
       },
       gallery: {
         image_1_alt: "Pharma storage 1",
@@ -84,9 +84,9 @@ window.I18N_PAGE_TRANSLATIONS = {
         image_3_alt: "Pharma storage 3"
       },
       detail: {
-        kicker: "Pharma Storage",
+        kicker: "Third-Party Storage",
         title: "We coordinate the best network to handle your product as carefully as our own",
-        description: "Storage solutions <b>articulated through top-tier strategic partners</b> for the pharmaceutical industry, backed by refrigerated chambers, cool areas, and 24/7 operational support.",
+        description: "Storage solutions <b>articulated exclusively through certified third parties and strategic partners</b> for the pharmaceutical industry. SELOASA does not own proprietary warehouses; we connect and manage your operation with qualified facilities, refrigerated chambers, and 24/7 support.",
         point_1: {
           title: "Strategic Locations",
           description: "Flexible network of strategic locations operated by our partners according to demand and service level."
@@ -142,13 +142,13 @@ window.I18N_PAGE_TRANSLATIONS = {
   },
   al: {
     storage: {
-      meta: { title: "Servicios Logísticos Alsera | Lagerung" },
+      meta: { title: "Servicios Logísticos Alsera | Lagerung durch Dritte" },
       hero: {
-        title: "<span class='text-primary'>Pharma-Lagerung</span> mit Rückverfolgbarkeit und strategischen Partnern",
-        description: "Wir koordinieren maßgeschneiderte Lagerlösungen für die Pharmaindustrie über unser Netzwerk strategischer Partner mit Kühlkammern, Frischebereichen und 24/7-Support.",
+        title: "<span class='text-primary'>Lagerung durch Dritte</span> über Partnernetzwerk",
+        description: "SELOASA betreibt keine eigenen Lager; wir koordinieren maßgeschneiderte Lagerlösungen für die Pharmaindustrie über unser autorisiertes Partnernetzwerk mit Kühlkammern, Frischebereichen und 24/7-Support.",
         primary_cta: "Kontaktieren Sie uns",
         secondary_cta: "Mehr erfahren",
-        image_alt: "Pharma-Lagerung von SELOASA"
+        image_alt: "Pharma-Lagerung durch Dritte von SELOASA"
       },
       gallery: {
         image_1_alt: "Pharma-Lagerung 1",
@@ -156,9 +156,9 @@ window.I18N_PAGE_TRANSLATIONS = {
         image_3_alt: "Pharma-Lagerung 3"
       },
       detail: {
-        kicker: "Pharma-Lagerung",
+        kicker: "Lagerung durch Dritte",
         title: "Wir koordinieren das beste Netzwerk für Ihr Produkt",
-        description: "Lagerlösungen, <b>die über erstklassige strategische Partner</b> für die Pharmaindustrie organisiert werden.",
+        description: "Lagerlösungen, <b>die ausschließlich über zertifizierte Dritte und strategische Partner</b> für die Pharmaindustrie organisiert werden. SELOASA besitzt keine eigenen Lagergebäude.",
         point_1: {
           title: "Strategische Standorte",
           description: "Flexibles Netzwerk strategischer Standorte unserer Partner je nach Nachfrage."
@@ -190,13 +190,13 @@ window.I18N_PAGE_TRANSLATIONS = {
   },
   pt: {
     storage: {
-      meta: { title: "Servicios Logísticos Alsera | Armazenagem" },
+      meta: { title: "Servicios Logísticos Alsera | Armazenagem com Terceiros" },
       hero: {
-        title: "<span class='text-primary'>Armazenagem farmacêutica</span> com rastreabilidade e parceiros estratégicos",
-        description: "Coordenamos soluções sob medida para a indústria farmacêutica através de nossa rede de parceiros estratégicos, oferecendo câmaras refrigeradas e suporte 24/7.",
+        title: "<span class='text-primary'>Armazenagem com Terceiros</span> através de Rede de Parceiros",
+        description: "Na SELOASA não possuímos armazéns próprios; coordenamos soluções sob medida para a indústria farmacêutica através de nossa rede de parceiros estratégicos, oferecendo câmaras refrigeradas e suporte 24/7.",
         primary_cta: "Fale conosco",
         secondary_cta: "Saiba mais",
-        image_alt: "Armazenagem farmacêutica SELOASA"
+        image_alt: "Armazenagem com terceiros SELOASA"
       },
       gallery: {
         image_1_alt: "Armazenagem farma 1",
@@ -204,9 +204,9 @@ window.I18N_PAGE_TRANSLATIONS = {
         image_3_alt: "Armazenagem farma 3"
       },
       detail: {
-        kicker: "Armazenagem Farma",
+        kicker: "Armazenagem com Terceiros",
         title: "Coordenamos a melhor rede para cuidar do seu produto",
-        description: "Soluções de armazenagem <b>articuladas com parceiros estratégicos</b> de alto nível para a indústria farmacêutica.",
+        description: "Soluções de armazenagem <b>articuladas exclusivamente com parceiros estratégicos terceirizados</b> de alto nível para a indústria farmacêutica. Não dispomos de armazéns próprios.",
         point_1: {
           title: "Localizações Estratégicas",
           description: "Rede flexível de localizações estratégicas operadas por nossos parceiros."
@@ -238,13 +238,13 @@ window.I18N_PAGE_TRANSLATIONS = {
   },
   fr: {
     storage: {
-      meta: { title: "Servicios Logísticos Alsera | Entreposage" },
+      meta: { title: "Servicios Logísticos Alsera | Entreposage tiers" },
       hero: {
-        title: "<span class='text-primary'>Stockage pharmaceutique</span> avec traçabilité et partenaires stratégiques",
-        description: "Nous coordonnons des solutions sur mesure pour l'industrie pharmaceutique à travers notre réseau de partenaires stratégiques, offrant des chambres réfrigérées et un support 24/7.",
+        title: "<span class='text-primary'>Entreposage tiers</span> via Réseau de Partenaires",
+        description: "Chez SELOASA, nous ne possédons pas d'entrepôts propres ; nous coordonnons des solutions sur mesure pour l'industrie pharmaceutique à travers notre réseau de partenaires stratégiques, offrant des chambres réfrigérées et un support 24/7.",
         primary_cta: "Contactez-nous",
         secondary_cta: "En savoir plus",
-        image_alt: "Stockage pharmaceutique SELOASA"
+        image_alt: "Entreposage tiers SELOASA"
       },
       gallery: {
         image_1_alt: "Stockage pharma 1",
@@ -252,9 +252,9 @@ window.I18N_PAGE_TRANSLATIONS = {
         image_3_alt: "Stockage pharma 3"
       },
       detail: {
-        kicker: "Stockage Pharma",
+        kicker: "Entreposage tiers",
         title: "Nous coordonnons le meilleur réseau pour prendre soin de votre produit",
-        description: "Solutions de stockage <b>articulées avec des partenaires stratégiques</b> de premier ordre pour l'industrie pharmaceutique.",
+        description: "Solutions de stockage <b>articulées exclusivement avec des partenaires stratégiques tiers</b> de premier ordre pour l'industrie pharmaceutique. SELOASA ne dispose pas de hangars propres.",
         point_1: {
           title: "Emplacements stratégiques",
           description: "Réseau flexible d'emplacements stratégiques gérés par nos partenaires."

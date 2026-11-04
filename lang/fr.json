@@ -18,7 +18,7 @@
         "lang_select_aria": "Sélectionner la langue",
         "home": "Accueil",
         "services": "Services",
-        "services_storage": "Entreposage",
+        "services_storage": "Entreposage tiers",
         "services_transport": "Transport",
         "services_distribution": "Distribution",
         "services_security": "Sécurité",
@@ -46,7 +46,7 @@
         "rights_reserved": ", Tous droits réservés.",
         "careers": "Carrières",
         "blog_news": "Blog, Actualités et Communiqués",
-        "description": "Solutions complètes de logistique, transport et stockage pharmaceutique sous contrôle thermique rigoureux et conformité réglementaire <span class=\"text-white fw-semibold text-nowrap\">COFEPRIS &amp; GDP</span>."
+        "description": "Solutions complètes de logistique, transport et coordination du stockage pharmaceutique avec des tiers sous contrôle thermique rigoureux et conformité réglementaire <span class=\"text-white fw-semibold text-nowrap\">COFEPRIS &amp; GDP</span>."
     },
     "errors": {
         "code": "404",
@@ -123,7 +123,7 @@
         "copied": "Lien copié !",
         "sidebar": {
             "contact_title": "Assistance et Conseil",
-            "contact_desc": "Avez-vous besoin d'informations sur nos protocoles, nos capacités de stockage ou nos itinéraires sécurisés ?",
+            "contact_desc": "Avez-vous besoin d'informations sur nos protocoles, la coordination du stockage avec des tiers ou nos itinéraires sécurisés ?",
             "contact_cta": "Contacter un Conseiller",
             "recommended_title": "Autres Publications"
         }

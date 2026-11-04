@@ -5,14 +5,14 @@ window.I18N_PAGE_TRANSLATIONS = {
       meta: { title: "Servicios Logísticos Alsera | Nosotros" },
       hero: {
         title: "<span class='text-primary'>Logística farmacéutica</span> con visión, calidad y respuesta ágil",
-        description: "Construimos soluciones integrales de almacenaje, transporte y distribución para una cadena de suministro segura, flexible y confiable.",
+        description: "Construimos soluciones integrales de logística, transporte y coordinación de almacenaje con terceros para una cadena de suministro segura, flexible y confiable.",
         image_alt: "Operación logística SELOASA"
       },
       story: {
         image_1_alt: "Nuestra flota",
         image_2_alt: "Interior de almacén",
         kicker: "Nosotros",
-        title: "Especialistas en servicios logísticos, almacenaje y transporte",
+        title: "Especialistas en servicios logísticos, transporte y coordinación de almacenaje con terceros",
         paragraph_1: "Servicios Logísticos Alsera S.A. de C.V. <strong>“Seloasa”</strong>, es una empresa mexicana dedicada a proporcionar servicios logísticos de distribución de insumos para la salud, trasladados bajo condiciones controladas de temperatura: <strong>Red fría</strong>, <strong>Temperatura ambiente controlada</strong> y <strong>Sin control de temperatura</strong>, mediante flota propia y/o de terceros autorizados y servicios de paquetería terrestre o aérea a nivel nacional.",
         paragraph_2: "Seloasa surge como una alternativa para los industriales farmacéuticos que requieren realizar el traslado de insumos para la salud a través de un proveedor logístico que cuente con la infraestructura, conocimiento, experiencia y que garantice la conservación de las características de calidad de sus insumos desde que son recibidos y hasta su destino final.",
         quote_label: "En SELOASA, sin duda:",
@@ -67,14 +67,14 @@ window.I18N_PAGE_TRANSLATIONS = {
       meta: { title: "Servicios Logísticos Alsera | About Us" },
       hero: {
         title: "<span class='text-primary'>Pharmaceutical logistics</span> with vision, quality, and agile response",
-        description: "We build integrated storage, transport, and distribution solutions for a secure, flexible, and reliable supply chain.",
+        description: "We build integrated solutions in transport, distribution, and third-party storage coordination for a secure, flexible, and reliable supply chain.",
         image_alt: "SELOASA logistics operation"
       },
       story: {
         image_1_alt: "Our fleet",
         image_2_alt: "Warehouse interior",
         kicker: "About Us",
-        title: "Specialists in logistics, storage, and transport services",
+        title: "Specialists in logistics, transport, and third-party warehousing coordination",
         paragraph_1: "Servicios Logísticos Alsera S.A. de C.V. <strong>“Seloasa”</strong> is a Mexican company dedicated to logistics and distribution of healthcare supplies under controlled temperature conditions: <strong>Cold chain</strong>, <strong>Controlled ambient temperature</strong>, and <strong>Non-controlled</strong>, operating with its own and authorized third-party fleets, as well as nationwide courier services.",
         paragraph_2: "Seloasa serves as the reliable alternative for the pharmaceutical industry, possessing the infrastructure, expertise, and dedication to preserve product quality attributes from reception through final delivery.",
         quote_label: "At SELOASA, without a doubt:",
@@ -129,14 +129,14 @@ window.I18N_PAGE_TRANSLATIONS = {
       meta: { title: "Servicios Logísticos Alsera | Über uns" },
       hero: {
         title: "<span class='text-primary'>Pharmazeutische Logistik</span> mit Vision, Qualität und schneller Reaktionsfähigkeit",
-        description: "Wir entwickeln ganzheitliche Lager-, Transport- und Vertriebslösungen für eine sichere, flexible und zuverlässige Lieferkette.",
+        description: "Wir entwickeln ganzheitliche Lösungen für Transport, Vertrieb und Lagerkoordination durch Dritte für eine sichere, flexible und zuverlässige Lieferkette.",
         image_alt: "Logistikbetrieb von SELOASA"
       },
       story: {
         image_1_alt: "Unsere Flotte",
         image_2_alt: "Lagerinnenansicht",
         kicker: "Über uns",
-        title: "Spezialisten für Logistik-, Lager- und Transportdienstleistungen",
+        title: "Spezialisten für Logistik, Transport und Lagerkoordination durch Dritte",
         paragraph_1: "Servicios Logísticos Alsera S.A. de C.V. <strong>„Seloasa“</strong> ist ein mexikanisches Unternehmen, das auf die Logistik und den Vertrieb von medizinischen Produkten unter kontrollierten Temperaturbedingungen spezialisiert ist: <strong>Kühlkette</strong>, <strong>kontrollierte Umgebungstemperatur</strong> und <strong>ohne Temperaturkontrolle</strong>, sowohl mit eigener und autorisierter Drittflotte als auch über landesweite Paketdienste auf dem Land- und Luftweg.",
         paragraph_2: "Seloasa entstand als Alternative für pharmazeutische Unternehmen, die den Transport von Gesundheitsprodukten über einen Logistikdienstleister durchführen möchten, der über die Infrastruktur, das Fachwissen und die Erfahrung verfügt, um die Qualitätseigenschaften ihrer Produkte vom Empfang bis zum endgültigen Zielort zu garantieren.",
         quote_label: "Bei SELOASA gilt ohne Zweifel:",
@@ -191,14 +191,14 @@ window.I18N_PAGE_TRANSLATIONS = {
       meta: { title: "Servicios Logísticos Alsera | Quem Somos" },
       hero: {
         title: "<span class='text-primary'>Logística farmacêutica</span> com visão, qualidade e resposta ágil",
-        description: "Construímos soluções integradas de armazenagem, transporte e distribuição para uma cadeia de suprimentos segura, flexível e confiável.",
+        description: "Construímos soluções integradas de logística, transporte e coordenação de armazenagem com terceiros para uma cadeia de suprimentos segura, flexível e confiável.",
         image_alt: "Operação logística SELOASA"
       },
       story: {
         image_1_alt: "Nossa frota",
         image_2_alt: "Interior do armazém",
         kicker: "Quem Somos",
-        title: "Especialistas em serviços logísticos, armazenagem e transporte",
+        title: "Especialistas em serviços logísticos, transporte e coordenação de armazenagem com terceiros",
         paragraph_1: "Servicios Logísticos Alsera S.A. de C.V. <strong>“Seloasa”</strong> é uma empresa mexicana dedicada a fornecer serviços logísticos de distribuição de suprimentos de saúde, transportados sob condições controladas de temperatura: <strong>Cadeia de frio</strong>, <strong>Temperatura ambiente controlada</strong> e <strong>Sem controle de temperatura</strong>, por meio de frota própria e/ou de terceiros autorizados, bem como serviços de encomendas expressas terrestres ou aéreas em âmbito nacional.",
         paragraph_2: "A Seloasa surge como uma alternativa para os industriais farmacêuticos que necessitam realizar o transporte de insumos para a saúde por meio de um provedor logístico que disponha da infraestrutura, conhecimento, experiência e que assegure a preservação dos atributos de qualidade desde a recepção até o destino final.",
         quote_label: "Na SELOASA, sem dúvida:",
@@ -253,14 +253,14 @@ window.I18N_PAGE_TRANSLATIONS = {
       meta: { title: "Servicios Logísticos Alsera | À Propos" },
       hero: {
         title: "<span class='text-primary'>Logistique pharmaceutique</span> alliant vision, qualité et réactivité",
-        description: "Nous concevons des solutions intégrées d'entreposage, de transport et de distribution pour une chaîne d'approvisionnement sûre, flexible et fiable.",
+        description: "Nous concevons des solutions intégrées de transport, distribution et coordination d'entreposage avec des tiers pour une chaîne d'approvisionnement sûre, flexible et fiable.",
         image_alt: "Opération logistique SELOASA"
       },
       story: {
         image_1_alt: "Notre flotte",
         image_2_alt: "Intérieur de l'entrepôt",
         kicker: "À Propos",
-        title: "Spécialistes des services logistiques, du stockage et du transport",
+        title: "Spécialistes des services logistiques, du transport et de la coordination de l'entreposage tiers",
         paragraph_1: "Servicios Logísticos Alsera S.A. de C.V. <strong>« Seloasa »</strong> est une entreprise mexicaine dédiée aux services logistiques de distribution de produits de santé, acheminés sous conditions de température contrôlée : <strong>Chaîne du froid</strong>, <strong>Température ambiante contrôlée</strong> et <strong>Sans contrôle de température</strong>, via une flotte propre et/ou de tiers autorisés, ainsi que des services de messagerie express terrestres ou aériens à l'échelle nationale.",
         paragraph_2: "Seloasa s'impose comme une alternative de choix pour les acteurs de l'industrie pharmaceutique nécessitant le transport de fournitures médicales par l'intermédiaire d'un prestataire logistique doté des infrastructures, des compétences et de l'expérience garantissant la préservation de la qualité des produits, de la réception jusqu'à la livraison finale.",
         quote_label: "Chez SELOASA, sans aucun doute :",

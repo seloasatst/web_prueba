@@ -7953,3 +7953,11 @@ li {
     border-top: 1px dashed rgba(228, 59, 20, 0.18) !important;
     font-size: 0.82rem;
 }
+
+/* Ocultar botón de ir arriba */
+.back-to-top {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}

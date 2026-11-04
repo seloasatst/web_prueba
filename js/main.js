@@ -1155,9 +1155,9 @@
     // ——————————————————————————————————————————
     $(window).scroll(function () {
         if ($(this).scrollTop() > 300) {
-            $('.back-to-top').fadeIn('slow');
+            $('.back-to-top').hide();
         } else {
-            $('.back-to-top').fadeOut('slow');
+            $('.back-to-top').hide();
         }
     });
     $('.back-to-top').click(function () {

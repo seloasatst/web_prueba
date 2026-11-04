@@ -18,7 +18,7 @@
         "lang_select_aria": "Seleccionar idioma",
         "home": "Inicio",
         "services": "Servicios",
-        "services_storage": "Almacenaje",
+        "services_storage": "Almacenaje con Terceros",
         "services_transport": "Transporte",
         "services_distribution": "Distribución",
         "services_security": "Seguridad",
@@ -46,7 +46,7 @@
         "rights_reserved": ", Todos los derechos reservados.",
         "careers": "Bolsa de trabajo",
         "blog_news": "Blog, Noticias y Comunicados",
-        "description": "Soluciones integrales de logística, transporte y almacenamiento farmacéutico bajo estricto control térmico y cumplimiento normativo <span class=\"text-white fw-semibold text-nowrap\">COFEPRIS &amp; GDP</span>."
+        "description": "Soluciones integrales de logística, transporte y coordinación de almacenaje farmacéutico con terceros bajo estricto control térmico y cumplimiento normativo <span class=\"text-white fw-semibold text-nowrap\">COFEPRIS &amp; GDP</span>."
     },
     "errors": {
         "code": "404",
@@ -123,7 +123,7 @@
         "copied": "¡Enlace copiado!",
         "sidebar": {
             "contact_title": "Atención y Consultoría",
-            "contact_desc": "¿Requieres información sobre nuestros protocolos, capacidades de almacenaje o rutas seguras?",
+            "contact_desc": "¿Requieres información sobre nuestros protocolos, coordinación de almacenaje con terceros o rutas seguras?",
             "contact_cta": "Contactar a un Asesor",
             "recommended_title": "Otras Publicaciones"
         }

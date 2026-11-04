@@ -154,6 +154,21 @@ async function includePartials() {
     cookieScript.defer = true;
     document.body.appendChild(cookieScript);
   }
+
+  // Inicializar de forma global el Chatbot Pseudo IA de SELOASA
+  if (!window.seloasaChatbotLoaded) {
+    window.seloasaChatbotLoaded = true;
+    if (!document.querySelector('link[href*="site-chatbot.css"]')) {
+      var chatCss = document.createElement('link');
+      chatCss.rel = 'stylesheet';
+      chatCss.href = 'css/site-chatbot.css';
+      document.head.appendChild(chatCss);
+    }
+    var chatScript = document.createElement('script');
+    chatScript.src = 'js/site-chatbot.js';
+    chatScript.defer = true;
+    document.body.appendChild(chatScript);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', includePartials);
