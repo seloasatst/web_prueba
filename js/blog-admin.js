@@ -305,7 +305,7 @@
     document.getElementById('btnEnterDemoMode')?.addEventListener('click', enterDemoHandler);
     document.getElementById('btnEnterDemoFallback')?.addEventListener('click', enterDemoHandler);
 
-    // PASO 1: Validación Directa de Contraseña / Token de Acceso (.env)
+    // PASO 1: Validación Directa de Contraseña / Token de Acceso 
     const passwordLoginForm = document.getElementById('adminPasswordLoginForm');
     const togglePasswordBtn = document.getElementById('togglePasswordBtn');
     const togglePasswordIcon = document.getElementById('togglePasswordIcon');

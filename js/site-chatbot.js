@@ -131,7 +131,7 @@
       id: 'contact_location',
       patterns: ['contacto', 'telefono', 'correo', 'email', 'direccion', 'donde estan', 'ubicacion', 'lerma', 'oficinas', 'llamar', 'whatsapp', 'mapa'],
       reply: `<strong>Ubicación de SELOASA:</strong><br>
-      Parque Industrial Lerma, Calle 1 No. 7, Lerma, Estado de México, C.P. 52000.<br><br>
+      Calle Industria de la Logística No. 9, Piso 1, C.P. 52000, Lerma de Villada, Lerma, Estado de México.<br><br>
       <strong>Teléfonos:</strong><br>
       • <a href="tel:+525555761632">+52 555 5761 632</a><br>
       • <a href="tel:+527282828050">+52 728 282 8050</a><br><br>

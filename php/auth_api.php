@@ -89,7 +89,7 @@ if ($action === 'get_allowed_emails') {
 }
 
 /* ==========================================================================
-   POST: PASO 1 - AUTENTICACIÓN CON CONTRASEÑA O TOKEN MAESTRO (.ENV)
+   POST: PASO 1 - AUTENTICACIÓN CON CONTRASEÑA O TOKEN MAESTRO 
    Valida correo y contraseña/token contra las variables de entorno.
    Al ser válido, autoriza de inmediato el acceso al Paso 2 (Google 2FA).
    ========================================================================== */
