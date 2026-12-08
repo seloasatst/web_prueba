@@ -46,6 +46,7 @@
       let currentAnimationData = null;
       let currentAnimations = [];
       let stateRequestId = 0;
+      let requestedScrollState = null;
       let resizeTimer;
       const lottie = await loadLottieLibrary();
 
@@ -129,7 +130,11 @@
       }
 
       async function applyAnimationForScrollState() {
-        const isScrolled = navbar.classList.contains('sticky-nav');
+        const isScrolled = window.scrollY > 45;
+        const scrollState = isScrolled ? 'scrolled' : 'top';
+        if (scrollState === requestedScrollState) return;
+        requestedScrollState = scrollState;
+
         const urlValue = isScrolled
           ? settings.animation_url_scrolled
           : settings.animation_url_top;
@@ -170,12 +175,11 @@
         resizeTimer = window.setTimeout(renderAnimationTiles, 150);
       }
 
-      const stateObserver = new MutationObserver(function () {
+      window.addEventListener('scroll', function () {
         applyAnimationForScrollState().catch(function (error) {
-          console.error('No se pudo cambiar la animación del navbar:', error);
+          console.error('No se pudo actualizar la animación del navbar al desplazarse:', error);
         });
-      });
-      stateObserver.observe(navbar, { attributes: true, attributeFilter: ['class'] });
+      }, { passive: true });
 
       await applyAnimationForScrollState();
       window.addEventListener('resize', function () {
