@@ -140,7 +140,7 @@ async function includePartials() {
         } else if (navbar && !window.seloasaNavbarLottieScriptLoading) {
           window.seloasaNavbarLottieScriptLoading = true;
           var lottieScript = document.createElement('script');
-          lottieScript.src = new URL('js/navbar-lottie.js?v=20261208_05', document.baseURI).href;
+          lottieScript.src = new URL('js/navbar-lottie.js?v=20261208_06', document.baseURI).href;
           lottieScript.onload = function () {
             window.initNavbarLottie(navbar);
           };

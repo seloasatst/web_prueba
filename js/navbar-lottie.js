@@ -42,12 +42,14 @@
       if (!settings || !settings.active) return;
 
       const animationDataCache = new Map();
+      const animationRetryCounts = new Map();
       let currentAnimationUrl = '';
       let currentAnimationData = null;
       let currentAnimations = [];
       let stateRequestId = 0;
       let requestedScrollState = null;
       let resizeTimer;
+      let animationRetryTimer;
       const lottie = await loadLottieLibrary();
 
       function clearAnimationTiles() {
@@ -56,6 +58,20 @@
         });
         currentAnimations = [];
         container.textContent = '';
+      }
+
+      function scheduleAnimationRetry(urlValue) {
+        const retryCount = animationRetryCounts.get(urlValue) || 0;
+        if (retryCount >= 2) return;
+
+        animationRetryCounts.set(urlValue, retryCount + 1);
+        requestedScrollState = null;
+        window.clearTimeout(animationRetryTimer);
+        animationRetryTimer = window.setTimeout(function () {
+          applyAnimationForScrollState().catch(function (error) {
+            console.error('No se pudo reintentar la animación del navbar:', error);
+          });
+        }, 350);
       }
 
       async function getAnimationData(urlValue) {
@@ -120,10 +136,19 @@
           });
           currentAnimations.push(animation);
           animation.addEventListener('data_failed', function () {
+            const animationIndex = currentAnimations.indexOf(animation);
+            if (animationIndex === -1) return;
+
+            currentAnimations.splice(animationIndex, 1);
+            animation.destroy();
             tile.remove();
             if (!container.querySelector('.navbar-lottie-tile')) {
               console.error('No se pudo mostrar la animación Lottie configurada.');
               container.classList.add('d-none');
+              const failedUrl = currentAnimationUrl;
+              currentAnimationUrl = '';
+              currentAnimationData = null;
+              scheduleAnimationRetry(failedUrl);
             }
           });
         }
@@ -159,6 +184,8 @@
             currentAnimationData = null;
             clearAnimationTiles();
             container.classList.add('d-none');
+            requestedScrollState = null;
+            scheduleAnimationRetry(urlValue);
           }
           throw error;
         }
@@ -175,13 +202,23 @@
         resizeTimer = window.setTimeout(renderAnimationTiles, 150);
       }
 
-      window.addEventListener('scroll', function () {
+      function syncScrollState() {
         applyAnimationForScrollState().catch(function (error) {
           console.error('No se pudo actualizar la animación del navbar al desplazarse:', error);
         });
-      }, { passive: true });
+      }
+
+      function scheduleScrollStateSync() {
+        window.requestAnimationFrame(syncScrollState);
+      }
+
+      window.addEventListener('scroll', syncScrollState, { passive: true });
+      window.addEventListener('pageshow', scheduleScrollStateSync);
+      window.addEventListener('load', scheduleScrollStateSync);
 
       await applyAnimationForScrollState();
+      scheduleScrollStateSync();
+      window.setTimeout(syncScrollState, 300);
       window.addEventListener('resize', function () {
         scheduleAnimationRender();
       });
