@@ -764,7 +764,12 @@
               <label for="navbarLottieUrl" class="form-label fw-bold">URL HTTPS del JSON de Lottie</label>
               <input type="url" class="form-control" id="navbarLottieUrl" placeholder="https://.../animacion.json"
                 autocomplete="url">
-              <div class="form-text">Pega la URL directa al JSON de LottieFiles, no el enlace de vista previa. Se ajustará a todo el ancho de la barra.</div>
+              <div class="form-text">Pega la URL directa al JSON de LottieFiles, no el enlace de vista previa. Se repetirá en bloques sin deformar la animación.</div>
+            </div>
+
+            <div class="mb-4 col-sm-6 col-lg-4">
+              <label for="navbarLottieSize" class="form-label fw-bold">Tamaño de cada bloque (px)</label>
+              <input type="number" class="form-control" id="navbarLottieSize" min="40" max="160" step="1" value="80">
             </div>
 
             <div class="mb-4">
@@ -1235,7 +1240,7 @@
   <script src="js/blog-i18n.js?v=20261027_06"></script>
   <script src="js/totp-auth.js?v=20261027_06"></script>
   <script src="js/site-popup.js?v=20261027_06"></script>
-  <script src="js/blog-admin.js?v=20261208_02"></script>
+  <script src="js/blog-admin.js?v=20261208_03"></script>
 </body>
 
 </html>

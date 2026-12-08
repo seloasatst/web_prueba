@@ -46,21 +46,61 @@
         throw new Error('La URL de la animación debe usar HTTPS.');
       }
 
+      const animationResponse = await fetch(animationUrl.href, { mode: 'cors' });
+      if (!animationResponse.ok) {
+        throw new Error('El servidor de Lottie respondió ' + animationResponse.status + '.');
+      }
+      const animationData = await animationResponse.json();
+      const animationBaseUrl = new URL('.', animationUrl.href).href;
+      const tileSize = Math.max(40, Math.min(160, Number(settings.size) || 80));
       container.classList.remove('d-none');
       const lottie = await loadLottieLibrary();
-      const animation = lottie.loadAnimation({
-        container: container,
-        renderer: 'svg',
-        loop: true,
-        autoplay: true,
-        path: animationUrl.href,
-        rendererSettings: {
-          preserveAspectRatio: 'none'
+
+      function renderAnimationTiles() {
+        container.querySelectorAll('.navbar-lottie-tile').forEach(function (tile) {
+          if (tile.animationInstance) tile.animationInstance.destroy();
+        });
+        container.textContent = '';
+
+        const navWidth = Math.max(navbar.getBoundingClientRect().width, 1);
+        const navHeight = Math.max(navbar.getBoundingClientRect().height, 1);
+        const tileCount = Math.max(1, Math.ceil(navWidth / tileSize));
+        const tileHeight = Math.min(navHeight, tileSize);
+        container.style.gridTemplateColumns = 'repeat(' + tileCount + ', minmax(0, 1fr))';
+
+        for (let index = 0; index < tileCount; index += 1) {
+          const tile = document.createElement('div');
+          tile.className = 'navbar-lottie-tile';
+          tile.style.height = tileHeight + 'px';
+          container.appendChild(tile);
+
+          const animation = lottie.loadAnimation({
+            container: tile,
+            renderer: 'svg',
+            loop: true,
+            autoplay: true,
+            animationData: JSON.parse(JSON.stringify(animationData)),
+            assetsPath: animationBaseUrl,
+            rendererSettings: {
+              preserveAspectRatio: 'xMidYMid meet'
+            }
+          });
+          tile.animationInstance = animation;
+          animation.addEventListener('data_failed', function () {
+            tile.remove();
+            if (!container.querySelector('.navbar-lottie-tile')) {
+              console.error('No se pudo mostrar la animación Lottie configurada.');
+              container.classList.add('d-none');
+            }
+          });
         }
-      });
-      animation.addEventListener('data_failed', function () {
-        console.error('No se pudo leer el JSON de la animación Lottie configurada.');
-        container.classList.add('d-none');
+      }
+
+      renderAnimationTiles();
+      let resizeTimer;
+      window.addEventListener('resize', function () {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(renderAnimationTiles, 150);
       });
     } catch (error) {
       console.error('No se pudo mostrar la animación Lottie del navbar:', error);
