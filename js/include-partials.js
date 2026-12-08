@@ -16,6 +16,19 @@ function updateNavbarOffset() {
   document.documentElement.style.setProperty('--nav-offset', `${navHeight}px`);
 }
 
+function updateStickyNavbarState() {
+  const navbar = document.querySelector('.site-navbar');
+  if (!navbar) return;
+
+  const isSolidNavPage = document.body.classList.contains('solid-nav-page') ||
+    !document.querySelector('.hero-split, .header-carousel');
+  if (isSolidNavPage || window.scrollY > 45) {
+    navbar.classList.add('sticky-nav');
+  } else {
+    navbar.classList.remove('sticky-nav');
+  }
+}
+
 function updateFooterYear(root = document) {
   root.querySelectorAll('#currentYear').forEach((element) => {
     element.textContent = new Date().getFullYear();
@@ -107,6 +120,7 @@ async function includePartials() {
 
       const html = await response.text();
       el.innerHTML = html;
+      updateStickyNavbarState();
 
       if (typeof window.optimizeMediaLoading === 'function') {
         window.optimizeMediaLoading(el);
@@ -128,12 +142,6 @@ async function includePartials() {
 
       if (html.includes('site-navbar')) {
         setActiveNavbarLink(el);
-        var isSolidNavPage = document.body.classList.contains('solid-nav-page') || 
-                             !document.querySelector('.hero-split, .header-carousel');
-        if (isSolidNavPage) {
-          var navEl = el.querySelector('.site-navbar') || document.querySelector('.site-navbar');
-          if (navEl) navEl.classList.add('sticky-nav');
-        }
         var navbar = el.querySelector('.site-navbar') || document.querySelector('.site-navbar');
         if (navbar && typeof window.initNavbarLottie === 'function') {
           window.initNavbarLottie(navbar);
