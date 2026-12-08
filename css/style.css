@@ -337,6 +337,14 @@ body:not(:has(.hero-split)):not(:has(.header-carousel)) .site-navbar .custom-bra
     min-width: 0;
 }
 
+.navbar-lottie-animation {
+    width: var(--navbar-lottie-size, 56px);
+    height: var(--navbar-lottie-size, 56px);
+    flex: 0 0 auto;
+    margin-left: 4px;
+    overflow: hidden;
+}
+
 .brand-title {
     font-size: 1.35rem;
     font-weight: 800;
@@ -858,6 +866,11 @@ body:not(:has(.hero-split)):not(:has(.header-carousel)) .site-navbar .lang-toggl
         white-space: nowrap;
         margin-left: 10px;
         line-height: 1;
+    }
+
+    .navbar-lottie-animation {
+        width: 44px;
+        height: 44px;
     }
 
     .navbar-light .navbar-nav {

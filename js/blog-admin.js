@@ -141,6 +141,7 @@
     loadPosts();
     loadPopups();
     loadVacancies();
+    loadNavbarLottieSettings();
   }
 
   function showAuthView() {
@@ -2111,9 +2112,10 @@
     const moduleVacancies = document.getElementById('moduleVacanciesSection');
     const modulePopups = document.getElementById('modulePopupsSection');
     const moduleTestimonials = document.getElementById('moduleTestimonialsSection');
+    const moduleNavbar = document.getElementById('moduleNavbarSection');
 
     // Desactivar todos los botones nav
-    ['navItemPosts', 'navItemVacancies', 'navItemPopups', 'navItemTestimonials'].forEach(btnId => {
+    ['navItemPosts', 'navItemVacancies', 'navItemPopups', 'navItemTestimonials', 'navItemNavbar'].forEach(btnId => {
       document.getElementById(btnId)?.classList.remove('active');
     });
 
@@ -2122,8 +2124,13 @@
     if (moduleVacancies) moduleVacancies.classList.add('d-none');
     if (modulePopups) modulePopups.classList.add('d-none');
     if (moduleTestimonials) moduleTestimonials.classList.add('d-none');
+    if (moduleNavbar) moduleNavbar.classList.add('d-none');
 
-    if (targetModule === 'vacancies') {
+    if (targetModule === 'navbar') {
+      document.getElementById('navItemNavbar')?.classList.add('active');
+      if (moduleNavbar) moduleNavbar.classList.remove('d-none');
+      loadNavbarLottieSettings();
+    } else if (targetModule === 'vacancies') {
       document.getElementById('navItemVacancies')?.classList.add('active');
       if (moduleVacancies) moduleVacancies.classList.remove('d-none');
       renderVacanciesKpis();
@@ -2144,6 +2151,81 @@
       renderKpis();
       renderPostsTable();
     }
+  }
+
+  function setNavbarLottieStatus(message, isError) {
+    const status = document.getElementById('navbarLottieStatus');
+    if (!status) return;
+    status.textContent = message;
+    status.classList.remove('d-none', 'alert-success', 'alert-danger');
+    status.classList.add(isError ? 'alert-danger' : 'alert-success');
+  }
+
+  function loadNavbarLottieSettings() {
+    fetch(getBackendApiUrl('php/navbar_lottie_api.php'), getApiFetchOptions('GET'))
+      .then(parseFetchResponse)
+      .then(data => {
+        if (!data || !data.success || !data.settings) {
+          throw new Error(data && data.error ? data.error : 'No se pudo cargar la configuración.');
+        }
+        document.getElementById('navbarLottieUrl').value = data.settings.animation_url || '';
+        document.getElementById('navbarLottieSize').value = data.settings.size || 56;
+        document.getElementById('navbarLottieActive').checked = Boolean(data.settings.active);
+      })
+      .catch(error => {
+        console.error('Error al cargar la configuración Lottie del navbar:', error);
+        setNavbarLottieStatus(error.message || 'No se pudo cargar la configuración.', true);
+      });
+  }
+
+  function saveNavbarLottieSettings(event) {
+    event.preventDefault();
+    const animationUrl = document.getElementById('navbarLottieUrl').value.trim();
+    const active = document.getElementById('navbarLottieActive').checked;
+    const size = Number(document.getElementById('navbarLottieSize').value);
+
+    if (active && !animationUrl) {
+      setNavbarLottieStatus('Agrega la URL del JSON de Lottie antes de activar la animación.', true);
+      return;
+    }
+    if (animationUrl) {
+      try {
+        if (new URL(animationUrl).protocol !== 'https:') {
+          throw new Error('La URL debe comenzar con HTTPS.');
+        }
+      } catch (error) {
+        setNavbarLottieStatus(error.message || 'Ingresa una URL válida al JSON de Lottie.', true);
+        return;
+      }
+    }
+    if (!Number.isInteger(size) || size < 40 || size > 96) {
+      setNavbarLottieStatus('El tamaño debe estar entre 40 y 96 píxeles.', true);
+      return;
+    }
+
+    const button = document.getElementById('btnSaveNavbarLottie');
+    if (button) button.disabled = true;
+    fetch(getBackendApiUrl('php/navbar_lottie_api.php'), getApiFetchOptions('POST', {
+      animation_url: animationUrl,
+      active: active,
+      size: size
+    }))
+      .then(parseFetchResponse)
+      .then(data => {
+        if (!data || !data.success) {
+          throw new Error(data && data.error ? data.error : 'No se pudo guardar la configuración.');
+        }
+        setNavbarLottieStatus(active
+          ? 'Configuración guardada. La animación ya está activa en todo el sitio.'
+          : 'Configuración guardada. La animación está desactivada.', false);
+      })
+      .catch(error => {
+        console.error('Error al guardar la configuración Lottie del navbar:', error);
+        setNavbarLottieStatus(error.message || 'No se pudo guardar la configuración.', true);
+      })
+      .finally(() => {
+        if (button) button.disabled = false;
+      });
   }
 
   /* ==========================================================================
@@ -2226,6 +2308,12 @@
     document.getElementById('navItemTestimonials')?.addEventListener('click', function () {
       switchAdminModule('testimonials');
     });
+
+    document.getElementById('navItemNavbar')?.addEventListener('click', function () {
+      switchAdminModule('navbar');
+    });
+
+    document.getElementById('navbarLottieForm')?.addEventListener('submit', saveNavbarLottieSettings);
 
     // Filtros y acciones de Testimonios y Clientes
     document.getElementById('btnNewTestimonial')?.addEventListener('click', function () {

@@ -134,6 +134,21 @@ async function includePartials() {
           var navEl = el.querySelector('.site-navbar') || document.querySelector('.site-navbar');
           if (navEl) navEl.classList.add('sticky-nav');
         }
+        var navbar = el.querySelector('.site-navbar') || document.querySelector('.site-navbar');
+        if (navbar && typeof window.initNavbarLottie === 'function') {
+          window.initNavbarLottie(navbar);
+        } else if (navbar && !window.seloasaNavbarLottieScriptLoading) {
+          window.seloasaNavbarLottieScriptLoading = true;
+          var lottieScript = document.createElement('script');
+          lottieScript.src = new URL('js/navbar-lottie.js', document.baseURI).href;
+          lottieScript.onload = function () {
+            window.initNavbarLottie(navbar);
+          };
+          lottieScript.onerror = function () {
+            console.error('No se pudo cargar el módulo de animación del navbar.');
+          };
+          document.body.appendChild(lottieScript);
+        }
         requestAnimationFrame(updateNavbarOffset);
         setTimeout(updateNavbarOffset, 150);
       }
