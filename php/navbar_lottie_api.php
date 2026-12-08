@@ -15,7 +15,6 @@ $settingsFile = ADMIN_STORAGE_DIR . '/navbar_lottie.json';
 $defaultSettings = [
     'active' => false,
     'animation_url' => '',
-    'size' => 56,
 ];
 
 if ($method === 'OPTIONS') {
@@ -28,7 +27,6 @@ if ($method === 'GET') {
     $settings = is_array($stored) ? array_merge($defaultSettings, $stored) : $defaultSettings;
     $settings['active'] = !empty($settings['active']);
     $settings['animation_url'] = (string) $settings['animation_url'];
-    $settings['size'] = max(40, min(96, (int) $settings['size']));
 
     echo json_encode([
         'success' => true,
@@ -59,9 +57,8 @@ if (!is_array($payload)) {
 
 $animationUrl = $payload['animation_url'] ?? '';
 $active = $payload['active'] ?? null;
-$size = filter_var($payload['size'] ?? null, FILTER_VALIDATE_INT);
 
-if (!is_string($animationUrl) || !is_bool($active) || $size === false || $size === null || $size < 40 || $size > 96) {
+if (!is_string($animationUrl) || !is_bool($active)) {
     http_response_code(422);
     echo json_encode(['success' => false, 'error' => 'La URL, el estado activo o el tamaño no son válidos.'], JSON_UNESCAPED_UNICODE);
     exit;
@@ -87,7 +84,6 @@ if ($active && $animationUrl === '') {
 $settings = [
     'active' => $active,
     'animation_url' => $animationUrl,
-    'size' => $size,
     'updated_at' => date('c'),
 ];
 

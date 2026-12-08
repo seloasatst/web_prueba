@@ -46,8 +46,6 @@
         throw new Error('La URL de la animación debe usar HTTPS.');
       }
 
-      const size = Number(settings.size);
-      container.style.setProperty('--navbar-lottie-size', (Number.isFinite(size) ? size : 56) + 'px');
       container.classList.remove('d-none');
       const lottie = await loadLottieLibrary();
       const animation = lottie.loadAnimation({
@@ -55,7 +53,10 @@
         renderer: 'svg',
         loop: true,
         autoplay: true,
-        path: animationUrl.href
+        path: animationUrl.href,
+        rendererSettings: {
+          preserveAspectRatio: 'none'
+        }
       });
       animation.addEventListener('data_failed', function () {
         console.error('No se pudo leer el JSON de la animación Lottie configurada.');

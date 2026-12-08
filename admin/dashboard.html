@@ -754,7 +754,7 @@
         <div class="admin-section-header">
           <div>
             <h1 class="admin-section-title">Animación del navbar</h1>
-            <p class="admin-section-sub">Configura una animación Lottie festiva para mostrar junto al logotipo en todo el sitio.</p>
+            <p class="admin-section-sub">Configura una animación Lottie festiva que cubra el ancho completo del navbar en todo el sitio.</p>
           </div>
         </div>
 
@@ -764,20 +764,13 @@
               <label for="navbarLottieUrl" class="form-label fw-bold">URL HTTPS del JSON de Lottie</label>
               <input type="url" class="form-control" id="navbarLottieUrl" placeholder="https://.../animacion.json"
                 autocomplete="url">
-              <div class="form-text">Pega la URL directa al archivo JSON de la animación de LottieFiles, no el enlace de la página de vista previa.</div>
+              <div class="form-text">Pega la URL directa al JSON de LottieFiles, no el enlace de vista previa. Se ajustará a todo el ancho de la barra.</div>
             </div>
 
-            <div class="row g-3 align-items-end mb-4">
-              <div class="col-sm-6 col-lg-4">
-                <label for="navbarLottieSize" class="form-label fw-bold">Tamaño en escritorio (px)</label>
-                <input type="number" class="form-control" id="navbarLottieSize" min="40" max="96" step="1" value="56">
-                <div class="form-text">En pantallas pequeñas se ajusta automáticamente.</div>
-              </div>
-              <div class="col-sm-6 col-lg-4">
-                <div class="form-check form-switch mb-2">
-                  <input class="form-check-input" type="checkbox" role="switch" id="navbarLottieActive">
-                  <label class="form-check-label fw-bold" for="navbarLottieActive">Mostrar animación en el sitio</label>
-                </div>
+            <div class="mb-4">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="navbarLottieActive">
+                <label class="form-check-label fw-bold" for="navbarLottieActive">Mostrar animación en el sitio</label>
               </div>
             </div>
 
@@ -1242,7 +1235,7 @@
   <script src="js/blog-i18n.js?v=20261027_06"></script>
   <script src="js/totp-auth.js?v=20261027_06"></script>
   <script src="js/site-popup.js?v=20261027_06"></script>
-  <script src="js/blog-admin.js?v=20261208_01"></script>
+  <script src="js/blog-admin.js?v=20261208_02"></script>
 </body>
 
 </html>

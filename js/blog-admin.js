@@ -2169,7 +2169,6 @@
           throw new Error(data && data.error ? data.error : 'No se pudo cargar la configuración.');
         }
         document.getElementById('navbarLottieUrl').value = data.settings.animation_url || '';
-        document.getElementById('navbarLottieSize').value = data.settings.size || 56;
         document.getElementById('navbarLottieActive').checked = Boolean(data.settings.active);
       })
       .catch(error => {
@@ -2182,7 +2181,6 @@
     event.preventDefault();
     const animationUrl = document.getElementById('navbarLottieUrl').value.trim();
     const active = document.getElementById('navbarLottieActive').checked;
-    const size = Number(document.getElementById('navbarLottieSize').value);
 
     if (active && !animationUrl) {
       setNavbarLottieStatus('Agrega la URL del JSON de Lottie antes de activar la animación.', true);
@@ -2198,17 +2196,11 @@
         return;
       }
     }
-    if (!Number.isInteger(size) || size < 40 || size > 96) {
-      setNavbarLottieStatus('El tamaño debe estar entre 40 y 96 píxeles.', true);
-      return;
-    }
-
     const button = document.getElementById('btnSaveNavbarLottie');
     if (button) button.disabled = true;
     fetch(getBackendApiUrl('php/navbar_lottie_api.php'), getApiFetchOptions('POST', {
       animation_url: animationUrl,
-      active: active,
-      size: size
+      active: active
     }))
       .then(parseFetchResponse)
       .then(data => {

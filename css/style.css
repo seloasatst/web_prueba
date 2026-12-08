@@ -247,6 +247,22 @@ iframe {
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.site-navbar > :not(.navbar-lottie-overlay) {
+    position: relative;
+    z-index: 1;
+}
+
+.navbar-lottie-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
 .site-navbar::before {
     content: "";
     position: absolute;
@@ -335,14 +351,6 @@ body:not(:has(.hero-split)):not(:has(.header-carousel)) .site-navbar .custom-bra
     justify-content: center;
     padding-right: 10px;
     min-width: 0;
-}
-
-.navbar-lottie-animation {
-    width: var(--navbar-lottie-size, 56px);
-    height: var(--navbar-lottie-size, 56px);
-    flex: 0 0 auto;
-    margin-left: 4px;
-    overflow: hidden;
 }
 
 .brand-title {
@@ -866,11 +874,6 @@ body:not(:has(.hero-split)):not(:has(.header-carousel)) .site-navbar .lang-toggl
         white-space: nowrap;
         margin-left: 10px;
         line-height: 1;
-    }
-
-    .navbar-lottie-animation {
-        width: 44px;
-        height: 44px;
     }
 
     .navbar-light .navbar-nav {
