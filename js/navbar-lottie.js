@@ -52,7 +52,11 @@
       }
       const animationData = await animationResponse.json();
       const animationBaseUrl = new URL('.', animationUrl.href).href;
-      const tileSize = Math.max(40, Math.min(160, Number(settings.size) || 80));
+      const animationWidth = Number(animationData.w);
+      const animationHeight = Number(animationData.h);
+      const aspectRatio = animationWidth > 0 && animationHeight > 0
+        ? animationWidth / animationHeight
+        : 1;
       container.classList.remove('d-none');
       const lottie = await loadLottieLibrary();
 
@@ -64,14 +68,14 @@
 
         const navWidth = Math.max(navbar.getBoundingClientRect().width, 1);
         const navHeight = Math.max(navbar.getBoundingClientRect().height, 1);
-        const tileCount = Math.max(1, Math.ceil(navWidth / tileSize));
-        const tileHeight = Math.min(navHeight, tileSize);
+        const naturalTileWidth = navHeight * aspectRatio;
+        const tileCount = Math.max(1, Math.floor(navWidth / naturalTileWidth));
         container.style.gridTemplateColumns = 'repeat(' + tileCount + ', minmax(0, 1fr))';
 
         for (let index = 0; index < tileCount; index += 1) {
           const tile = document.createElement('div');
           tile.className = 'navbar-lottie-tile';
-          tile.style.height = tileHeight + 'px';
+          tile.style.height = navHeight + 'px';
           container.appendChild(tile);
 
           const animation = lottie.loadAnimation({
@@ -98,10 +102,18 @@
 
       renderAnimationTiles();
       let resizeTimer;
-      window.addEventListener('resize', function () {
+      function scheduleAnimationRender() {
         window.clearTimeout(resizeTimer);
         resizeTimer = window.setTimeout(renderAnimationTiles, 150);
+      }
+
+      window.addEventListener('resize', function () {
+        scheduleAnimationRender();
       });
+      if ('ResizeObserver' in window) {
+        const navbarObserver = new ResizeObserver(scheduleAnimationRender);
+        navbarObserver.observe(navbar);
+      }
     } catch (error) {
       console.error('No se pudo mostrar la animación Lottie del navbar:', error);
       container.classList.add('d-none');
