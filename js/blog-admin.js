@@ -2168,7 +2168,10 @@
         if (!data || !data.success || !data.settings) {
           throw new Error(data && data.error ? data.error : 'No se pudo cargar la configuración.');
         }
-        document.getElementById('navbarLottieUrl').value = data.settings.animation_url || '';
+        document.getElementById('navbarLottieUrlTop').value =
+          data.settings.animation_url_top || data.settings.animation_url || '';
+        document.getElementById('navbarLottieUrlScrolled').value =
+          data.settings.animation_url_scrolled || data.settings.animation_url || '';
         document.getElementById('navbarLottieActive').checked = Boolean(data.settings.active);
       })
       .catch(error => {
@@ -2179,14 +2182,16 @@
 
   function saveNavbarLottieSettings(event) {
     event.preventDefault();
-    const animationUrl = document.getElementById('navbarLottieUrl').value.trim();
+    const animationUrlTop = document.getElementById('navbarLottieUrlTop').value.trim();
+    const animationUrlScrolled = document.getElementById('navbarLottieUrlScrolled').value.trim();
     const active = document.getElementById('navbarLottieActive').checked;
 
-    if (active && !animationUrl) {
-      setNavbarLottieStatus('Agrega la URL del JSON de Lottie antes de activar la animación.', true);
+    if (active && (!animationUrlTop || !animationUrlScrolled)) {
+      setNavbarLottieStatus('Agrega las dos URL de Lottie antes de activar las animaciones.', true);
       return;
     }
-    if (animationUrl) {
+    for (const animationUrl of [animationUrlTop, animationUrlScrolled]) {
+      if (!animationUrl) continue;
       try {
         if (new URL(animationUrl).protocol !== 'https:') {
           throw new Error('La URL debe comenzar con HTTPS.');
@@ -2199,7 +2204,8 @@
     const button = document.getElementById('btnSaveNavbarLottie');
     if (button) button.disabled = true;
     fetch(getBackendApiUrl('php/navbar_lottie_api.php'), getApiFetchOptions('POST', {
-      animation_url: animationUrl,
+      animation_url_top: animationUrlTop,
+      animation_url_scrolled: animationUrlScrolled,
       active: active
     }))
       .then(parseFetchResponse)
@@ -2208,7 +2214,7 @@
           throw new Error(data && data.error ? data.error : 'No se pudo guardar la configuración.');
         }
         setNavbarLottieStatus(active
-          ? 'Configuración guardada. La animación ya está activa en todo el sitio.'
+          ? 'Configuración guardada. Las animaciones cambiarán según el scroll en todo el sitio.'
           : 'Configuración guardada. La animación está desactivada.', false);
       })
       .catch(error => {

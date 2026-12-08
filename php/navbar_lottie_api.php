@@ -14,7 +14,8 @@ $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $settingsFile = ADMIN_STORAGE_DIR . '/navbar_lottie.json';
 $defaultSettings = [
     'active' => false,
-    'animation_url' => '',
+    'animation_url_top' => '',
+    'animation_url_scrolled' => '',
 ];
 
 if ($method === 'OPTIONS') {
@@ -26,7 +27,10 @@ if ($method === 'GET') {
     $stored = admin_read_json_file($settingsFile, $defaultSettings);
     $settings = is_array($stored) ? array_merge($defaultSettings, $stored) : $defaultSettings;
     $settings['active'] = !empty($settings['active']);
-    $settings['animation_url'] = (string) $settings['animation_url'];
+    $legacyUrl = trim((string) ($settings['animation_url'] ?? ''));
+    $settings['animation_url_top'] = (string) ($settings['animation_url_top'] ?: $legacyUrl);
+    $settings['animation_url_scrolled'] = (string) ($settings['animation_url_scrolled'] ?: $legacyUrl);
+    unset($settings['animation_url']);
 
     echo json_encode([
         'success' => true,
@@ -55,35 +59,40 @@ if (!is_array($payload)) {
     exit;
 }
 
-$animationUrl = $payload['animation_url'] ?? '';
+$animationUrlTop = $payload['animation_url_top'] ?? '';
+$animationUrlScrolled = $payload['animation_url_scrolled'] ?? '';
 $active = $payload['active'] ?? null;
 
-if (!is_string($animationUrl) || !is_bool($active)) {
+if (!is_string($animationUrlTop) || !is_string($animationUrlScrolled) || !is_bool($active)) {
     http_response_code(422);
-    echo json_encode(['success' => false, 'error' => 'La URL o el estado activo no son válidos.'], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['success' => false, 'error' => 'Las URL o el estado activo no son válidos.'], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-$animationUrl = trim($animationUrl);
+$animationUrlTop = trim($animationUrlTop);
+$animationUrlScrolled = trim($animationUrlScrolled);
 
-if ($animationUrl !== '') {
-    $urlParts = parse_url($animationUrl);
-    if (!filter_var($animationUrl, FILTER_VALIDATE_URL) || !is_array($urlParts) || strtolower((string) ($urlParts['scheme'] ?? '')) !== 'https') {
-        http_response_code(422);
-        echo json_encode(['success' => false, 'error' => 'Ingresa una URL HTTPS válida al archivo JSON de Lottie.'], JSON_UNESCAPED_UNICODE);
-        exit;
+foreach ([$animationUrlTop, $animationUrlScrolled] as $animationUrl) {
+    if ($animationUrl !== '') {
+        $urlParts = parse_url($animationUrl);
+        if (!filter_var($animationUrl, FILTER_VALIDATE_URL) || !is_array($urlParts) || strtolower((string) ($urlParts['scheme'] ?? '')) !== 'https') {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'error' => 'Ingresa URL HTTPS válidas a los archivos JSON de Lottie.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
     }
 }
 
-if ($active && $animationUrl === '') {
+if ($active && ($animationUrlTop === '' || $animationUrlScrolled === '')) {
     http_response_code(422);
-    echo json_encode(['success' => false, 'error' => 'Agrega la URL del JSON de Lottie antes de activar la animación.'], JSON_UNESCAPED_UNICODE);
+    echo json_encode(['success' => false, 'error' => 'Agrega las dos URL de Lottie antes de activar las animaciones.'], JSON_UNESCAPED_UNICODE);
     exit;
 }
 
 $settings = [
     'active' => $active,
-    'animation_url' => $animationUrl,
+    'animation_url_top' => $animationUrlTop,
+    'animation_url_scrolled' => $animationUrlScrolled,
     'updated_at' => date('c'),
 ];
 

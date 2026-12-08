@@ -754,17 +754,23 @@
         <div class="admin-section-header">
           <div>
             <h1 class="admin-section-title">Animación del navbar</h1>
-            <p class="admin-section-sub">Configura una animación Lottie festiva que cubra el ancho completo del navbar en todo el sitio.</p>
+            <p class="admin-section-sub">Configura animaciones Lottie distintas para el navbar antes y después de desplazarte.</p>
           </div>
         </div>
 
         <div class="admin-table-card p-4">
           <form id="navbarLottieForm">
             <div class="mb-4">
-              <label for="navbarLottieUrl" class="form-label fw-bold">URL HTTPS del JSON de Lottie</label>
-              <input type="url" class="form-control" id="navbarLottieUrl" placeholder="https://.../animacion.json"
+              <label for="navbarLottieUrlTop" class="form-label fw-bold">URL JSON: navbar sin scroll</label>
+              <input type="url" class="form-control" id="navbarLottieUrlTop" placeholder="https://.../animacion-sin-scroll.json"
                 autocomplete="url">
-              <div class="form-text">Pega la URL directa al JSON de LottieFiles, no el enlace de vista previa. Se repetirá en bloques sin deformar la animación.</div>
+              <div class="form-text">Pega la URL directa al JSON de LottieFiles, no el enlace de vista previa. La animación se repetirá en bloques sin deformarse.</div>
+            </div>
+
+            <div class="mb-4">
+              <label for="navbarLottieUrlScrolled" class="form-label fw-bold">URL JSON: navbar con scroll</label>
+              <input type="url" class="form-control" id="navbarLottieUrlScrolled" placeholder="https://.../animacion-con-scroll.json"
+                autocomplete="url">
             </div>
 
             <div class="mb-4">
@@ -1235,7 +1241,7 @@
   <script src="js/blog-i18n.js?v=20261027_06"></script>
   <script src="js/totp-auth.js?v=20261027_06"></script>
   <script src="js/site-popup.js?v=20261027_06"></script>
-  <script src="js/blog-admin.js?v=20261208_04"></script>
+  <script src="js/blog-admin.js?v=20261208_06"></script>
 </body>
 
 </html>

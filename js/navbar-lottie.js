@@ -39,35 +39,63 @@
 
       const data = await response.json();
       const settings = data && data.success ? data.settings : null;
-      if (!settings || !settings.active || !settings.animation_url) return;
+      if (!settings || !settings.active) return;
 
-      const animationUrl = new URL(settings.animation_url);
-      if (animationUrl.protocol !== 'https:') {
-        throw new Error('La URL de la animación debe usar HTTPS.');
-      }
-
-      const animationResponse = await fetch(animationUrl.href, { mode: 'cors' });
-      if (!animationResponse.ok) {
-        throw new Error('El servidor de Lottie respondió ' + animationResponse.status + '.');
-      }
-      const animationData = await animationResponse.json();
-      const animationBaseUrl = new URL('.', animationUrl.href).href;
-      const animationWidth = Number(animationData.w);
-      const animationHeight = Number(animationData.h);
-      const aspectRatio = animationWidth > 0 && animationHeight > 0
-        ? animationWidth / animationHeight
-        : 1;
-      container.classList.remove('d-none');
+      const animationDataCache = new Map();
+      let currentAnimationUrl = '';
+      let currentAnimationData = null;
+      let currentAnimations = [];
+      let stateRequestId = 0;
+      let resizeTimer;
       const lottie = await loadLottieLibrary();
 
-      function renderAnimationTiles() {
-        container.querySelectorAll('.navbar-lottie-tile').forEach(function (tile) {
-          if (tile.animationInstance) tile.animationInstance.destroy();
+      function clearAnimationTiles() {
+        currentAnimations.forEach(function (animation) {
+          animation.destroy();
         });
+        currentAnimations = [];
         container.textContent = '';
+      }
+
+      async function getAnimationData(urlValue) {
+        const animationUrl = new URL(urlValue);
+        if (animationUrl.protocol !== 'https:') {
+          throw new Error('La URL de la animación debe usar HTTPS.');
+        }
+
+        if (animationDataCache.has(animationUrl.href)) {
+          return animationDataCache.get(animationUrl.href);
+        }
+
+        const animationResponse = await fetch(animationUrl.href, { mode: 'cors' });
+        if (!animationResponse.ok) {
+          throw new Error('El servidor de Lottie respondió ' + animationResponse.status + '.');
+        }
+        const animationData = await animationResponse.json();
+        if (!animationData || typeof animationData !== 'object') {
+          throw new Error('El archivo de animación Lottie no contiene JSON válido.');
+        }
+
+        const animationConfig = {
+          data: animationData,
+          assetsPath: new URL('.', animationUrl.href).href
+        };
+        animationDataCache.set(animationUrl.href, animationConfig);
+        return animationConfig;
+      }
+
+      function renderAnimationTiles() {
+        if (!currentAnimationData) return;
+
+        clearAnimationTiles();
 
         const navWidth = Math.max(navbar.getBoundingClientRect().width, 1);
         const navHeight = Math.max(navbar.getBoundingClientRect().height, 1);
+        const animationWidth = Number(currentAnimationData.data.w);
+        const animationHeight = Number(currentAnimationData.data.h);
+        const aspectRatio = animationWidth > 0 && animationHeight > 0
+          ? animationWidth / animationHeight
+          : 1;
         const naturalTileWidth = navHeight * aspectRatio;
         const tileCount = Math.max(1, Math.floor(navWidth / naturalTileWidth));
         container.style.gridTemplateColumns = 'repeat(' + tileCount + ', minmax(0, 1fr))';
@@ -83,13 +111,13 @@
             renderer: 'svg',
             loop: true,
             autoplay: true,
-            animationData: JSON.parse(JSON.stringify(animationData)),
-            assetsPath: animationBaseUrl,
+            animationData: JSON.parse(JSON.stringify(currentAnimationData.data)),
+            assetsPath: currentAnimationData.assetsPath,
             rendererSettings: {
               preserveAspectRatio: 'xMidYMid meet'
             }
           });
-          tile.animationInstance = animation;
+          currentAnimations.push(animation);
           animation.addEventListener('data_failed', function () {
             tile.remove();
             if (!container.querySelector('.navbar-lottie-tile')) {
@@ -100,13 +128,56 @@
         }
       }
 
-      renderAnimationTiles();
-      let resizeTimer;
+      async function applyAnimationForScrollState() {
+        const isScrolled = navbar.classList.contains('sticky-nav');
+        const urlValue = isScrolled
+          ? settings.animation_url_scrolled
+          : settings.animation_url_top;
+        const requestId = ++stateRequestId;
+
+        if (!urlValue) {
+          currentAnimationUrl = '';
+          currentAnimationData = null;
+          clearAnimationTiles();
+          container.classList.add('d-none');
+          return;
+        }
+
+        if (urlValue === currentAnimationUrl && currentAnimationData) return;
+
+        let animationConfig;
+        try {
+          animationConfig = await getAnimationData(urlValue);
+        } catch (error) {
+          if (requestId === stateRequestId) {
+            currentAnimationUrl = '';
+            currentAnimationData = null;
+            clearAnimationTiles();
+            container.classList.add('d-none');
+          }
+          throw error;
+        }
+        if (requestId !== stateRequestId) return;
+
+        currentAnimationUrl = urlValue;
+        currentAnimationData = animationConfig;
+        container.classList.remove('d-none');
+        renderAnimationTiles();
+      }
+
       function scheduleAnimationRender() {
         window.clearTimeout(resizeTimer);
         resizeTimer = window.setTimeout(renderAnimationTiles, 150);
       }
 
+      const stateObserver = new MutationObserver(function () {
+        applyAnimationForScrollState().catch(function (error) {
+          console.error('No se pudo cambiar la animación del navbar:', error);
+        });
+      });
+      stateObserver.observe(navbar, { attributes: true, attributeFilter: ['class'] });
+
+      await applyAnimationForScrollState();
       window.addEventListener('resize', function () {
         scheduleAnimationRender();
       });
